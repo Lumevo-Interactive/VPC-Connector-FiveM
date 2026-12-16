@@ -77,9 +77,9 @@ end)
 
 if Config.Framework == "ESX" or Config.Framework == "ESX185" then
   ESX.RegisterServerCallback('vpc-tab:getjob', function(source, cb)
-    answer = "NOSET"
+    local answer = "NOSET"
     local xPlayer = ESX.GetPlayerFromId(source)
-
+    if not xPlayer or not xPlayer.job or not xPlayer.job.name then return cb("noNET") end
     for k,v in pairs(Config.CopNetJob) do
       if xPlayer.job.name == v then
 		    answer = "cop"
@@ -113,7 +113,8 @@ end)
 
  ESX.RegisterServerCallback('vpc-tab:getcount', function(source, cb)
       local xPlayer = ESX.GetPlayerFromId(source)
-      if xPlayer.getInventoryItem(Config.ItemMap).count >= 1 then
+      local item = xPlayer and xPlayer.getInventoryItem(Config.ItemMap)
+      if item and item.count >= 1 then
         cb(true)
       else
         cb(false)
@@ -183,10 +184,8 @@ end
 
 if Config.Framework == "ESX" or Config.Framework == "ESX185" then
   ESX.RegisterServerCallback('vpc-tab:getjobName', function(source, cb)
-    local JobName = "NOSET"
     local xPlayer = ESX.GetPlayerFromId(source)
-    if xPlayer == nil then return end
-    local JobName = xPlayer.job.name 
+    local JobName = xPlayer and xPlayer.job and xPlayer.job.name or "NOSET"
     cb(JobName)
   end)
 elseif Config.Framework == "QB" then
@@ -220,6 +219,7 @@ end
 function ItemUseableESX(itemName)
   ESX.RegisterUsableItem(itemName, function(source)
     local xPlayer = ESX.GetPlayerFromId(source)
+    if not xPlayer or not xPlayer.job or not xPlayer.job.name then return end
 
     for k,v in pairs(Config.CopNetJob) do
       if xPlayer.job.name == v then

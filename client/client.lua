@@ -21,23 +21,49 @@ RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
 end)
 
 
---Auch ESX muss es jetzt auf einmal einen beweisen.....
-RegisterNetEvent('esx:playerLoaded')
-AddEventHandler('esx:playerLoaded', function(playerData)
-	qbsonderfall = "Geladen"
-	
-end)
+if Config.Framework == "ESX" or Config.Framework == "ESX185" then
+    local function updateJob(job)
+        if not job or not job.name then return end
+        pJob, apJob = job.name, job.name
+        local network = "noNET"
+        local function matches(jobs)
+            for _, name in pairs(jobs) do
+                if name == job.name then return true end
+            end
+        end
+        if matches(Config.CopNetJob) then network = "cop" end
+        if matches(Config.MedicNetJob) then network = "medic" end
+        if matches(Config.CarNetJob) then network = "car" end
+        if matches(Config.FireNetJob) then network = "fire" end
+        netsite, netsitecoo = network, network
+        qbsonderfall = "Geladen"
+    end
 
+    RegisterNetEvent('esx:playerLoaded', function(data)
+        updateJob(data and data.job)
+    end)
+    RegisterNetEvent('esx:setJob', updateJob)
+    RegisterNetEvent('esx:onPlayerLogout', function()
+        qbsonderfall = "NOTLOAD"
+        pJob, apJob = nil, nil
+        netsite, netsitecoo = "noNET", "noNET"
+    end)
+
+    -- The resource can restart after esx:playerLoaded has already fired.
+    Citizen.CreateThread(function()
+        while not ESX do Citizen.Wait(100) end
+        local data = ESX.GetPlayerData()
+        updateJob(data and data.job)
+    end)
+end
 
 AddEventHandler('onResourceStart', function(resourceName)
 
 	if GetCurrentResourceName() == resourceName then
 		if Config.Framework == 'QB' then
 			Player = QBCore.Functions.GetPlayerData()
-		else
-			PlayerData = ESX.GetPlayerData()
-		end
-		qbsonderfall = "Geladen"
+            qbsonderfall = "Geladen"
+        end
 	end
 
 end)
@@ -49,18 +75,7 @@ while qbsonderfall == 'NOTLOAD' do
 end
 
 --Initial Jobrequest
-if Config.Framework == "ESX" or Config.Framework == "ESX185" then
-	ESX.TriggerServerCallback('vpc-tab:getjobName', function(cb)
-		apJob = cb
-		pJob = cb
-	end)
-
-    ESX.TriggerServerCallback('vpc-tab:getjob', function(cb)
-       	netsite = cb
-		netsitecoo = cb
-    end)
-
-	elseif Config.Framework == "QB" then
+if Config.Framework == "QB" then
 	local Player = QBCore.Functions.GetPlayerData()
 	QBCore.Functions.TriggerCallback('vpc-tab:getjob', function(cb)
 		netsite = cb
@@ -115,40 +130,6 @@ AddEventHandler("QBCore:Client:OnJobUpdate", function(job)
 end)
 
 
-RegisterNetEvent('esx:setJob')
-AddEventHandler('esx:setJob', function(job)
-	PlayerData = ESX.GetPlayerData()
-	PlayerData.job = job
-	apJob = PlayerData.job.name
-	pJob = PlayerData.job.name
-
-	for k,v in pairs(Config.CopNetJob) do
-		if PlayerData.job.name == v then
-			  answer = "cop"
-		end
-	  end
-  
-	  for k,v in pairs(Config.MedicNetJob) do
-		if PlayerData.job.name == v then
-		  answer = "medic"
-		end
-	  end
-  
-	  for k,v in pairs(Config.CarNetJob) do
-		if PlayerData.job.name == v then
-		  answer = "car"
-		end
-	  end
-	 
-	  for k,v in pairs(Config.FireNetJob) do
-		if PlayerData.job.name == v then
-		  answer = "fire"
-		end
-	  end
-  
-	  netsite = answer
-	  netsitecoo = answer
-end)
 end)
 
 -- Create Hotkey's and Commands
