@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 author 'Lumevo Interactive UG (hb)'
 description 'Resource for integrating Copnet etc. into FiveM'
-version '3.2.3'
+version '3.3.0'
 
 
 client_scripts {
