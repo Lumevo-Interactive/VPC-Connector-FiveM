@@ -43,6 +43,11 @@ Für eine englische Installation müssen die deutschen Dateien durch die
 englischen Varianten ersetzt und anschließend in config.lua beziehungsweise
 target.lua umbenannt werden.
 
+CopNet, MedicNet, CarNet und FireNet öffnen standardmäßig V2, auch wenn
+`Config.UseV2` in einer älteren Config fehlt. Mit `Config.UseV2 = false` in
+`shared/config.lua` verwendet das Tablet wieder die bisherigen `pc.*`-Adressen.
+LifeNet, Shop, Bewerbungsformulare und Strafgesetzbuch bleiben unverändert.
+
 ### Systeme
 
 | System | Verwendung |
@@ -101,6 +106,11 @@ Configuration details and examples are available in:
 For an English installation, replace the German files with the English
 versions. Rename ENGLISH_config.lua to config.lua and ENGLISH_target.lua to
 target.lua afterwards.
+
+CopNet, MedicNet, CarNet and FireNet open V2 by default, even if an older
+configuration omits `Config.UseV2`. Set `Config.UseV2 = false` in
+`shared/config.lua` to use the original `pc.*` addresses again.
+LifeNet, the shop, application forms and the penal code are unaffected.
 
 ### Systems
 
