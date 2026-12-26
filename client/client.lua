@@ -403,38 +403,30 @@ local function getLifeNetUrl()
 	return 'https://lifenet.li/login?id=' .. encodedToken
 end
 
+local networkDomains = {
+	cop = 'copnet.li',
+	medic = 'medicnet.li',
+	car = 'carnet.li',
+	fire = 'firenet.li',
+}
+
 Citizen.CreateThread(function()
 
 	function showTAB(NET, PID, BSite)
 		local Netgiver = nil
-		local Bseite = nil
-		if BSite == "cop" then
-			Bseite = "copnet"
-		elseif BSite == "medic" then
-			Bseite = "medicnet"
-		elseif BSite == "car" then
-			Bseite = "carnet"
-		elseif BSite == "fire" then
-			Bseite = "firenet"
-		end
 
 		if tabAktive == false then
-			if NET == "cop" then
-				Netgiver = 'https://pc.copnet.li/'
-			elseif NET == "medic" then
-				Netgiver = 'https://pc.medicnet.li/'
-			elseif NET == "car" then
-				Netgiver = 'https://pc.carnet.li/'
-			elseif NET == "fire" then
-				Netgiver = 'https://pc.firenet.li/'
+			if networkDomains[NET] then
+				local subdomain = Config.UseV2 ~= false and 'v2' or 'pc'
+				Netgiver = 'https://' .. subdomain .. '.' .. networkDomains[NET] .. '/'
 			elseif NET == "life" then
 				Netgiver = getLifeNetUrl()
 			elseif NET == "shop" then
 				Netgiver = 'https://pc.carnet.li/shop.php?sp='..PID
 			elseif NET == "bewerben" then
-				Netgiver = 'https://pc.'..Bseite..'.li/bewerbung.php?sp='..PID
+				Netgiver = 'https://pc.' .. networkDomains[BSite] .. '/bewerbung.php?sp=' .. PID
 			elseif NET == "stgb" then
-				Netgiver = 'https://pc.'..Bseite..'.li/strafgesetzbuch.php?sp='..PID
+				Netgiver = 'https://pc.' .. networkDomains[BSite] .. '/strafgesetzbuch.php?sp=' .. PID
 			end
 		
 			SetNuiFocus(true, true)

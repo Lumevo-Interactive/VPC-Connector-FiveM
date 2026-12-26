@@ -1,4 +1,4 @@
-var reqVPCNET = "https://pc.copnet.li";
+var reqVPCNET = null;
 var prevVPCNET = null;
 
 

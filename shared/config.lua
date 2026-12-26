@@ -71,6 +71,11 @@ Config.VehicleName = false
 Config.VehicleDB = 'owned_vehicles'
 
 
+-- CopNet, MedicNet, CarNet und FireNet nutzen V2, auch wenn dieser Eintrag fehlt.
+-- Nur false schaltet auf die bisherigen pc.*-Adressen zurück.
+Config.UseV2 = true
+
+
 --[[
     Welcher Job, soll welches VPCNet aufrufen?
     z. B. Soll das CopNET von Polizei und Zoll aufgerufen werden. 
